@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anisha K | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+margin: 0;
+font-family: 'Poppins', sans-serif;
+background: #0a192f;
+color: #ccd6f6;
+scroll-behavior: smooth;
+}
+
+section {
+padding: 80px 10%;
+}
+
+h1, h2 {
+color: #64ffda;
+}
+
+.hero {
+text-align: center;
+padding-top: 120px;
+}
+
+.hero h1 {
+font-size: 48px;
+}
+
+.hero p {
+font-size: 18px;
+margin: 20px 0;
+}
+
+.btn {
+display: inline-block;
+padding: 12px 25px;
+border: 1px solid #64ffda;
+color: #64ffda;
+text-decoration: none;
+margin-top: 15px;
+transition: 0.3s;
+}
+
+.btn:hover {
+background: #64ffda;
+color: #0a192f;
+}
+
+.card {
+background: #112240;
+padding: 20px;
+margin: 15px 0;
+border-radius: 10px;
+transition: transform 0.3s;
+}
+
+.card:hover {
+transform: translateY(-8px);
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+}
+
+.fade {
+opacity: 0;
+transform: translateY(20px);
+transition: all 0.6s ease;
+}
+
+.fade.show {
+opacity: 1;
+transform: translateY(0);
+}
+
+footer {
+text-align: center;
+padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero fade">
+<h1>Anisha K</h1>
+<p>Geotechnical Engineer | Tunnelling & Infrastructure Enthusiast</p>
+
+<a href="resume.pdf" class="btn" download>Download Resume</a>
+<br><br>
+<a href="https://linkedin.com/in/your-linkedin" class="btn">LinkedIn</a>
+</section>
+
+<!-- ABOUT -->
+<section class="fade">
+<h2>About Me</h2>
+<p>
+Civil engineering graduate with a strong focus on geotechnical engineering and tunnelling.
+Experienced in infrastructure projects through Chennai Metro Rail Limited internship,
+with interest in underground construction and soil-structure interaction.
+</p>
+</section>
+
+<!-- COMPETENCIES -->
+<section class="fade">
+<h2>Core Competencies</h2>
+<div class="grid">
+<div class="card">
+<h3>Tunnelling Engineering</h3>
+<p>Understanding of underground excavation, support systems, and construction methods.</p>
+</div>
+<div class="card">
+<h3>Geotechnical Engineering</h3>
+<p>Soil mechanics, foundation behavior, and site investigation analysis.</p>
+</div>
+<div class="card">
+<h3>Survey & Structural</h3>
+<p>Exposure to site surveying techniques and structural fundamentals.</p>
+</div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="fade">
+<h2>Experience</h2>
+<div class="card">
+<h3>Chennai Metro Rail Limited</h3>
+<p>
+Worked on Corridor 3 (Sholinganallur – Siruseri). Observed elevated metro construction,
+piling operations, and foundation systems with focus on geotechnical aspects.
+</p>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="fade">
+<h2>Projects</h2>
+<div class="grid">
+<div class="card">
+<h3>Cone Penetrometer Test</h3>
+<p>Detailed study and presentation on CPT for soil investigation.</p>
+</div>
+<div class="card">
+<h3>Electrical Resistivity Method</h3>
+<p>Geophysical exploration techniques for subsurface analysis.</p>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section class="fade">
+<h2>Skills</h2>
+<p>AutoCAD | Excel | Soil Mechanics | Foundation Engineering</p>
+</section>
+
+<!-- CONTACT -->
+<section class="fade">
+<h2>Contact</h2>
+<p>Email: your-email@gmail.com</p>
+</section>
+
+<footer>
+<p>© 2026 Anisha K</p>
+</footer>
+
+<script>
+const faders = document.querySelectorAll('.fade');
+
+const appearOptions = {
+threshold: 0.2
+};
+
+const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+entries.forEach(entry => {
+if (!entry.isIntersecting) return;
+entry.target.classList.add('show');
+observer.unobserve(entry.target);
+});
+}, appearOptions);
+
+faders.forEach(fader => {
+appearOnScroll.observe(fader);
+});
+</script>
+
+</body>
+</html>
